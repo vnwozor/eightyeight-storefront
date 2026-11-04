@@ -157,11 +157,9 @@ const ShopContextProvider = ({children}) => {
         const address = `${deliveryInfo.street}, ${deliveryInfo.state}, ${deliveryInfo.country}`
 
         try {
+            // prices, delivery fee and total are worked out on the server — never sent from here
             const response = await axios.post(backendUrl + '/api/order/place', {
                 items: orderedItems,
-                subtotal,
-                deliveryFee,
-                total,
                 customerName,
                 email: deliveryInfo.email,
                 phone: deliveryInfo.phone,
