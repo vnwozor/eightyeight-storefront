@@ -57,3 +57,13 @@
         flex:0 0 auto;
     }
 }
+
+/* Everything already fits, so the home screen doesn't scroll at all.
+   Very short screens keep scrolling, or the contact links could be cut off. */
+@media (max-width: 830px) and (min-height: 480px) {
+    html:has(.home-main) {
+        overflow:hidden;
+        overscroll-behavior:none;
+        scrollbar-gutter:auto;
+    }
+}

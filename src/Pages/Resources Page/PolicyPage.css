@@ -23,7 +23,8 @@
     text-wrap:pretty;
 }
 
-.resouce-div h1 {
+.resouce-div h1,
+.resouce-div h2 {
     margin:0 0 20px;
     font-family:var(--font-display);
     font-stretch:75%;
@@ -32,6 +33,30 @@
     font-weight:800;
     line-height:0.98;
     text-wrap:balance;
+}
+
+.resouce-div h2 {
+    font-size:clamp(28px, 3vw, 38px);
+}
+
+.resouce-div p {
+    margin:0 0 14px;
+}
+
+.resouce-div p:last-child {
+    margin-bottom:0;
+}
+
+.resouce-div a {
+    font-weight:600;
+    color:var(--brand);
+    text-decoration:underline;
+    text-underline-offset:4px;
+    overflow-wrap:anywhere;
+}
+
+.resouce-div a:hover {
+    color:black;
 }
 
 @media (max-width: 580px) {
