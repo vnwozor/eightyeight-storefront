@@ -29,6 +29,12 @@
     object-position:center 20%;
 }
 
+@media (min-aspect-ratio: 1 / 1) {
+    .wallpaper {
+        object-position:center var(--wide-crop, 20%);
+    }
+}
+
 .wallpaper-current {
     animation:wallpaper-in 0.6s ease both;
 }
@@ -37,9 +43,16 @@
     from { opacity:0; }
 }
 
-/* Phones & tablets: the home screen fits exactly in the screen — no scrolling.
-   The frame grows to fill whatever height the contact block leaves over. */
-@media (max-width: 830px) {
+/* The home screen fits exactly in the screen on every device, so it doesn't scroll at all.
+   The frame grows to fill whatever height the contact block leaves over.
+   Very short screens keep scrolling, or the contact links could be cut off. */
+@media (min-height: 480px) {
+    html:has(.home-main) {
+        overflow:hidden;
+        overscroll-behavior:none;
+        scrollbar-gutter:auto;
+    }
+
     .home-main {
         display:flex;
         flex-direction:column;
@@ -55,15 +68,5 @@
 
     .home-main .homefooter-main {
         flex:0 0 auto;
-    }
-}
-
-/* Everything already fits, so the home screen doesn't scroll at all.
-   Very short screens keep scrolling, or the contact links could be cut off. */
-@media (max-width: 830px) and (min-height: 480px) {
-    html:has(.home-main) {
-        overflow:hidden;
-        overscroll-behavior:none;
-        scrollbar-gutter:auto;
     }
 }

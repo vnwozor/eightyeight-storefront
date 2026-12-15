@@ -6,6 +6,15 @@ import { wallpaper } from '../../../utils/photo'
 // used only if the backend can't be reached
 const fallbackWallpapers = Array.from({ length: 12 }, (_, i) => `/wallpapers/${String(i + 1).padStart(2, '0')}.jpg`)
 
+// On a wide screen only a strip of each portrait photo shows. These ones need a higher
+// strip than usual so the faces aren't cut off (0% = the very top of the photo).
+const wideCrops = { '02': '6%', '03': '0%', '04': '8%', '07': '0%', '10': '2%', '12': '8%' }
+
+const cropStyle = (src) => {
+    const crop = wideCrops[src.match(/^\/wallpapers\/(?:small\/)?(\d+)\./)?.[1]]
+    return crop ? { '--wide-crop': crop } : undefined
+}
+
 const preload = (src) => new Promise((resolve) => {
     const img = new Image()
     img.onload = () => resolve(true)
@@ -72,8 +81,8 @@ export const Wallpaper = () => {
     // so the page height never changes between photos (that was the "shaking").
     return (
         <div className='wallpaper-frame'>
-            {slide.previous && <img src={slide.previous} className='wallpaper' alt='' />}
-            {slide.current && <img key={slide.current} src={slide.current} className='wallpaper wallpaper-current' alt='Eighty Eight lookbook' />}
+            {slide.previous && <img src={slide.previous} className='wallpaper' style={cropStyle(slide.previous)} alt='' />}
+            {slide.current && <img key={slide.current} src={slide.current} className='wallpaper wallpaper-current' style={cropStyle(slide.current)} alt='Eighty Eight lookbook' />}
         </div>
     )
 }
