@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import './OrderPage.css'
+import { photo } from '../utils/photo'
 import axios from 'axios'
 import { Title } from '../Components/Section/Section Title/Title'
 import { assets } from '../Assets/all_products'
@@ -64,9 +65,10 @@ export const OrderPage = () => {
                                 placeholder="Enter your email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className='order-search-input'
+                                className='field order-search-input'
+                                aria-label='Email address'
                             />
-                            <button type="submit" className='order-search-btn'>Search</button>
+                            <button type="submit" className='btn order-search-btn'>Search</button>
                         </div>
                     </form>
 
@@ -74,7 +76,7 @@ export const OrderPage = () => {
 
                 {
                     orders.length === 0 ? (
-                        <p>No orders found.</p>
+                        <p className='orderpage-empty'>No orders found.</p>
                     ) : (
                         orders.map((order) => (
                             order.items.map((item, index) => (
@@ -82,7 +84,7 @@ export const OrderPage = () => {
 
                                     <div className='orderpage-info'>
 
-                                        <img className='orderpage-img' src={item.image || ''} alt="" />
+                                        <img className='orderpage-img' src={photo(item.image, 300)} alt={item.name} />
 
                                         <div className='orderpage-des'>
                                             <p className='orderprod-name'>
@@ -95,8 +97,8 @@ export const OrderPage = () => {
                                                 <p className='orderprod-quantity'>QTY:{item.quantity}</p>
 
                                                 <div className='orderprod-price-div'>
-                                                    <img className='naira-icon' src={assets.naira_icon} />
-                                                    <p className='orderprod-price'>{item.price}</p>
+                                                    <img className='naira-icon' src={assets.naira_icon} alt='' />
+                                                    <p className='orderprod-price'>{Number(item.price).toLocaleString()}</p>
                                                 </div>
                                             </div>
                                             

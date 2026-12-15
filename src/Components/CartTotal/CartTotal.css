@@ -1,21 +1,26 @@
 .cart-total-main {
     display:flex;
     flex-direction:column;
-    margin-top:48px;
-    width:300px;
+    margin-top:64px;
+    width:400px;
     max-width:100%;
 }
 
-@media (max-width: 580px) {
+@media (max-width: 830px) {
     .cart-total-main {
         width:100%;
+        margin-top:48px;
     }
+}
+
+.cart-total-main .shirt-heading {
+    font-size:clamp(32px, 3vw, 40px);
 }
 
 .cart-total-div {
     display:flex;
     flex-direction:column;
-    margin-top:12px;
+    margin-top:16px;
 }
 
 .cart-total-sub-total,
@@ -24,16 +29,18 @@
     align-items:center;
     justify-content:space-between;
     gap:16px;
-    padding:10px 0;
+    min-height:52px;
 }
 
 .cart-total-sub {
-    border-top:1px solid black;
+    border-top:1px solid var(--line);
 }
 
 .cart-total-sub-total p,
 .cart-total-sub p {
     margin:0;
+    font-size:15px;
+    color:var(--text-muted);
 }
 
 .cart-total-sub-total div,
@@ -41,4 +48,18 @@
     display:flex;
     align-items:center;
     white-space:nowrap;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+}
+
+/* the amount they will actually pay */
+.cart-total-sub:nth-child(3) {
+    border-top-color:black;
+}
+
+.cart-total-sub:nth-child(3) p,
+.cart-total-sub:nth-child(3) div {
+    color:black;
+    font-size:18px;
+    font-weight:700;
 }

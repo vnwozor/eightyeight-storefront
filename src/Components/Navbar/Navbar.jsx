@@ -1,16 +1,16 @@
 import React, { useState, useContext, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Categories } from '../../Pages/Categories.jsx'
-import { CartPage } from '../../Pages/CartPage.jsx'
 import './Navbar.css'
 import { assets } from '../../Assets/all_products.js'
 import { OpenMenu } from '../OpenMenu/OpenMenu.jsx'
 import { ShopContext } from '../../Context/ShopContext.jsx'
+import { useCategories } from '../../Context/useCategories'
 
 export const Navbar = () => {
 
 
 	const {getCartCount} = useContext(ShopContext)
+	const categories = useCategories()
 
 
   	const [onMenu, setOnMenu] = useState(false)
@@ -26,12 +26,12 @@ export const Navbar = () => {
 
 			<div>
 
-				<div  onClick={() => setOnMenu(!onMenu)} className='cartcount-di'>
-					<img  src={assets.menu_bar} className='menu-bar-icon' />
+				<button type='button' onClick={() => setOnMenu(!onMenu)} className='cartcount-di' aria-label='Open menu' aria-expanded={onMenu}>
+					<svg className='menu-bar-icon' viewBox='0 0 30 22' aria-hidden='true'><path d='M2 2h26M2 11h26M2 20h26' /></svg>
 					{getCartCount() > 0 && (
 						<div className='cartccount'>{getCartCount()}</div>
 					)}
-				</div>
+				</button>
 			
 				
 		
@@ -54,40 +54,18 @@ export const Navbar = () => {
 						
 						
 						<div className='shop-hover'>
-
-							<Link  to='/Shirts' className='cate-main'>
-								<p>
-									SHIRTS
-								</p>
-								<hr  className='shirt-line' />
-							</Link>
-
-							<Link  to='/Trousers'  className='cate-main'>
-								<p>
-									TROUSERS
-								</p>
-								<hr className='shirt-line' />
-							</Link>
-
-							<Link to='/Accessories' className='cate-main'>
-								<p>
-									ACCESSORIES
-								</p>
-								<hr className='shirt-line' />
-							</Link>
-
-							<Link to='/shoes' className='cate-main'>
-								<p>
-									SHOES
-								</p>
-								<hr className='shirt-line' />
-							</Link>
+							{categories.map((category) => (
+								<Link key={category.key} to={`/${category.path}`} className='cate-main'>
+									<p>{category.name}</p>
+									<hr className='shirt-line' />
+								</Link>
+							))}
 						</div>
 					</div>
 
 
 					<NavLink to='/All-Products' className='menu-nav'>
-						<p>ALL PRODUCT</p>
+						<p>ALL PRODUCTS</p>
 						<hr className='nav-line' />
 					</NavLink>
 					

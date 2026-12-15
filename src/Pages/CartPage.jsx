@@ -1,4 +1,5 @@
 import './CartPage.css'
+import { photo } from '../utils/photo'
 import React, { useContext } from 'react'
 import { ShopContext } from '../Context/ShopContext'
 import { Title } from '../Components/Section/Section Title/Title';
@@ -36,7 +37,10 @@ export const CartPage = () => {
 
                     {
                         displayData.length === 0 ? (
-                            <p className='cart-empty-msg'>Your cart is empty</p>
+                            <div className='cart-empty-msg'>
+                                <p>Your cart is empty.</p>
+                                <button onClick={() => navigate('/All-Products')} className='btn'>SHOP ALL PRODUCTS</button>
+                            </div>
                         ) : (
                             <>
                                 <div className='cart-heading-info'>
@@ -65,7 +69,7 @@ export const CartPage = () => {
 
                                                     
                                                     <div className='cart-image-div'>
-                                                        <img className='cart-image' src={productData.images[0]} alt={productData.name} />
+                                                        <img className='cart-image' src={photo(productData.images[0], 300)} alt={productData.name} />
                                                     </div>
                                                     
 
@@ -78,7 +82,7 @@ export const CartPage = () => {
                                                         <div className='cart-price'>
                                                             <div>{item.size}</div>
                                                             <p>
-                                                                <img src={assets.naira_icon} className='naira-icon' />
+                                                                <img src={assets.naira_icon} className='naira-icon' alt='' />
                                                                 {formatCurrency(priceTimesQuantity())}
                                                             </p>
                                                         </div>
@@ -86,7 +90,7 @@ export const CartPage = () => {
                                                     
                                                 </div>
 
-                                                <input onChange={(e) => updateQuantity(item.id,item.size,Number(e.target.value) )} className='cart-qty-input' type="number" min={1} max={20} value={item.quantity} aria-label='Quantity'/>
+                                                <input onChange={(e) => updateQuantity(item.id,item.size,Number(e.target.value) )} className='field cart-qty-input' type="number" min={1} max={20} value={item.quantity} aria-label='Quantity'/>
                                                 <button type='button' onClick={() => removeFromCart(item.id, item.size)} className='remove-btn' aria-label='Remove item'><img src={assets.close_icon} alt='' /></button>
                                             </div>
                                         )
@@ -97,7 +101,7 @@ export const CartPage = () => {
                                     <CartTotal/>
                                     <div>
                                         
-                                        <button onClick={() => navigate('/Place-Order')} className='proceed-btn'>
+                                        <button onClick={() => navigate('/Place-Order')} className='btn proceed-btn'>
                                             PROCEED TO CHECKOUT
                                         </button>
                                 

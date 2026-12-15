@@ -1,26 +1,17 @@
-import React, { useContext, useEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import './OpenMenu.css'
 import { assets } from '../../Assets/all_products'
 import { Link, NavLink } from 'react-router-dom'
 import { RightSide } from './RightSide.jsx'
 import { ShopContext } from '../../Context/ShopContext.jsx'
+import { useCategories } from '../../Context/useCategories'
+import { useScrollLock } from '../../utils/useScrollLock'
 
 export const OpenMenu = ({onMenu, setOnMenu}) => {
 
-    useEffect(() => {
-        if(onMenu) {
-            document.body.style.overflow = 'hidden'
-            document.body.style.paddingRight = '8px'
-        } else {
-            document.body.style.overflow = 'auto'
-            document.body.style.paddingRight = '0px'
-        }
+    useScrollLock(onMenu)
 
-        return () => {
-            document.body.style.overflow = 'auto'
-            document.body.style.paddingRight = '0px'
-        }
-    },[onMenu])
+    const categories = useCategories()
 
 
     const {getCartCount} = useContext(ShopContext)
@@ -36,7 +27,9 @@ export const OpenMenu = ({onMenu, setOnMenu}) => {
         <div className={`open-menu ${onMenu ? 'menu-open' : '' }`}>
         
             
-            <img src={assets.close_icon} onClick={() => setOnMenu(!onMenu)} className='close-btn' alt="close icon" />
+            <button type='button' onClick={() => setOnMenu(!onMenu)} className='close-btn' aria-label='Close menu'>
+                <img src={assets.close_icon} alt='' />
+            </button>
 
 
             <NavLink  onClick={() => setOnMenu(!onMenu)} to='/' className='open-menu-div'>
@@ -59,37 +52,13 @@ export const OpenMenu = ({onMenu, setOnMenu}) => {
                     </div>
                 </div>
 
-                <div className={`category-div ${shopCate ? 'open' : ''}`}>
-                    
-                    
-                    <Link onClick={() => setOnMenu(!onMenu)} className='shirt' to='/Shirts'>
-
-                    
-                        SHIRTS
-                        <hr className='cate-line' />
-                    
-                    
-                    </Link>
-                    
-
-
-                    <Link onClick={() => setOnMenu(!onMenu)} to='/Trousers' className='cate'>
-                        TROUSERS
-                        <hr className='cate-line' />
-                    </Link>
-
-                    <Link onClick={() => setOnMenu(!onMenu)} to='/Accessories' className='cate'>
-                        ACCESSORIES
-                        <hr className='cate-line' />
-                    </Link>
-
-                    <Link onClick={() => setOnMenu(!onMenu)} to='/Shoes' className='cate'>
-                        SHOES
-                        <hr className='cate-line' />
-                    </Link>
-
-                
-
+                <div className={`category-div ${shopCate ? 'open' : ''}`} style={{ '--count': categories.length }}>
+                    {categories.map((category) => (
+                        <Link key={category.key} onClick={() => setOnMenu(!onMenu)} to={`/${category.path}`} className='cate'>
+                            {category.name}
+                            <hr className='cate-line' />
+                        </Link>
+                    ))}
                 </div>
 
                 

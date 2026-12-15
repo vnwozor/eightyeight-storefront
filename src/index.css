@@ -4,15 +4,26 @@
   --chip: rgb(217, 217, 217);
   --text: #000;
   --text-muted: rgb(89, 89, 89);
+  --line: rgb(222, 218, 218);
 
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Archivo', 'DM Sans', 'Arial Narrow', Arial, sans-serif;
+
+  /* controls are softly squared, product tiles stay sharp */
+  --radius: 4px;
+  --control-h: 52px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* widest a page's content gets */
+  --page-w: 1320px;
   /* height reserved for the absolutely positioned navbar */
-  --nav-h: 100px;
+  --nav-h: 112px;
   /* side gutter for every page */
-  --gutter: 40px;
+  --gutter: 48px;
   /* vertical space between the navbar and a page's first heading */
   --page-top: 40px;
 
-  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-family: var(--font-body);
   color: var(--text);
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
@@ -23,7 +34,7 @@
     --gutter: 24px;
     --page-top: 24px;
     /* tap area of the hamburger button on the left of the navbar */
-    --menu-btn: 40px;
+    --menu-btn: 48px;
     /* the logo fills all the navbar width left over beside the hamburger … */
     --logo-w: calc(100vw - 2 * var(--gutter) - var(--menu-btn));
     /* … and the navbar grows with it (logo artwork is 830 × 186) */
@@ -50,18 +61,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* form controls don't inherit the page font by default — that's why buttons showed up in Arial */
-/* base size for UI text in divs (was hidden in OpenMenu.css and applied site-wide) */
-div {
-  font-size: 14px;
+::selection {
+  background-color: var(--brand);
+  color: white;
 }
 
+/* base size for UI text in divs (applies site-wide) */
+div {
+  font-size: 15px;
+}
+
+/* form controls don't inherit the page font by default — that's why buttons showed up in Arial */
 button,
 input,
 select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+/* iPhones zoom the page when a field's text is under 16px */
+input,
+select,
+textarea {
+  font-size: 16px;
 }
 
 button {
@@ -76,6 +99,16 @@ img {
   max-width: 100%;
 }
 
+/* while the side menu or popup is open — see utils/useScrollLock.js */
+.scroll-locked {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.scroll-locked body {
+  padding-right: var(--scrollbar-gap, 0);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -84,14 +117,88 @@ a {
 a.active hr {
   display:block;
   opacity:1;
-  width:100%;
-  border-width:1px;
-  border:none;
+  transform:scaleX(1);
 }
 
 :focus-visible {
   outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* shared form field look: checkout, track order */
+.field {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 16px;
+  border: 1px solid rgb(180, 180, 180);
+  border-radius: var(--radius);
+  background-color: white;
+  transition: border-color 0.2s ease;
+}
+
+.field::placeholder {
+  color: rgb(110, 110, 110);
+}
+
+.field:hover {
+  border-color: rgb(120, 120, 120);
+}
+
+.field:focus {
+  outline: none;
+  border-color: black;
+  box-shadow: inset 0 0 0 1px black;
+}
+
+/* shared main button look */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: white;
+  background-color: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: var(--radius);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  color: var(--brand);
+  background-color: white;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+/* placeholder blocks while products load */
+.skeleton {
+  background-color: var(--surface);
+  animation: skeleton 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton {
+  to { background-color: rgb(232, 227, 227); }
+}
+
+/* toasts */
+:root {
+  --toastify-font-family: var(--font-body);
+  --toastify-toast-bd-radius: var(--radius);
+  --toastify-color-success: black;
+  --toastify-color-info: black;
+  --toastify-color-error: var(--brand);
+  --toastify-toast-min-height: 56px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,5 +207,6 @@ a.active hr {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

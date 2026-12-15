@@ -4,19 +4,6 @@ import E8_shirt_1 from "./E8-TS-001.svg"
 import E8_shirt_2 from "./E8-TS-002.svg"
 import E8_slides from "./E8-SL-001.svg"
 
-/* wallpaper */
-import wallpaper_1 from './wallpaper 2.jpeg'
-import wallpaper_2 from './wallpaper 3.jpeg'
-import wallpaper_3 from './wallpaper 4.jpeg'
-import wallpaper_4 from './wallpaper 5.PNG'
-import wallpaper_5 from './wallpaper 6.jpeg'
-import wallpaper_6 from './wallpaper 7.jpeg'
-import wallpaper_7 from './wallpaper 8.jpeg'
-import wallpaper_8 from './wallpaper 9.PNG'
-import wallpaper_9 from './wallpaper 10.jpeg'
-import wallpaper_10 from './wallpaper 11.jpeg'
-import wallpaper_11 from './wallpaper 12.PNG'
-import wallpaper_12 from './wallpaper 13.PNG'
 
 
 /* Product Image Showcase */
@@ -62,18 +49,6 @@ export const assets = {
     right_view,
     back_view,
     left_view,
-    wallpaper_1, 
-    wallpaper_2, 
-    wallpaper_3, 
-    wallpaper_4,
-    wallpaper_5, 
-    wallpaper_6,
-    wallpaper_7,
-    wallpaper_8,
-    wallpaper_9,
-    wallpaper_10,
-    wallpaper_11,
-    wallpaper_12,
     made_logo,
     instagramblack_logo,
     youtubeblack_logo,

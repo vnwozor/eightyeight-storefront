@@ -23,6 +23,18 @@ export default async function handler(req, res) {
             contentType: "application/json",
         });
 
+        // categories come from the admin panel, so keep those for the sitemap as well
+        const settingsResponse = await fetch(backendUrl + "/api/settings/get");
+        const { settings } = await settingsResponse.json();
+        if (settings?.categories?.length > 0) {
+            await put("sitemap-categories.json", JSON.stringify(settings.categories.map((c) => c.path)), {
+                access: "private",
+                addRandomSuffix: false,
+                allowOverwrite: true,
+                contentType: "application/json",
+            });
+        }
+
         res.status(200).json({ ok: true, count: products.length });
     } catch (error) {
         console.error("Cron refresh failed:", error.message);

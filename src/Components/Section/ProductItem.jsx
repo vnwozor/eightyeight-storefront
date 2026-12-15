@@ -1,11 +1,12 @@
 import React from 'react'
 import './ProductItem.css'
+import { photo } from '../../utils/photo'
 import { assets } from '../../Assets/all_products.js'
 import { Link } from 'react-router-dom'
 
 
 
-export const ProductItem = ({id,image,height,name,price,outOfStock}) => {
+export const ProductItem = ({id,image,name,price,outOfStock}) => {
 
     const formatCurrency = (amount) => {
         return `${amount.toLocaleString()}`
@@ -17,7 +18,7 @@ export const ProductItem = ({id,image,height,name,price,outOfStock}) => {
 
         
             <div className='img-div'>
-                <img src={image} alt={name} />
+                <img src={photo(image, 800)} alt={name} loading='lazy' />
             </div>
 
             <div>
@@ -31,7 +32,7 @@ export const ProductItem = ({id,image,height,name,price,outOfStock}) => {
                 </div> 
                 : <p className='product-price'>
                     
-                    <img src={assets.naira_icon} className='naira-icon'  />
+                    <img src={assets.naira_icon} className='naira-icon' alt='' />
                     {formatCurrency(price)}
                 </p>
                 }

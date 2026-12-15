@@ -1,12 +1,18 @@
 .placeorder-main {
     display:flex;
     align-items:flex-start;
-    justify-content:center;
-    gap:80px;
+    justify-content:space-between;
+    gap:96px;
     width:100%;
-    max-width:1000px;
+    max-width:calc(1180px + 2 * var(--gutter));
     margin:var(--page-top) auto 0;
     padding:0 var(--gutter);
+}
+
+@media (max-width: 1100px) {
+    .placeorder-main {
+        gap:56px;
+    }
 }
 
 @media (max-width: 830px) {
@@ -14,42 +20,27 @@
         flex-direction:column;
         align-items:stretch;
         gap:16px;
-        max-width:560px;
+        max-width:calc(560px + 2 * var(--gutter));
     }
 }
 
 .placeorder-div {
     display:flex;
     flex-direction:column;
-    flex:1 1 420px;
+    flex:1 1 0;
     min-width:0;
 }
 
 .placeorder-h {
-    margin-top:32px;
+    margin-top:36px;
     display:flex;
     flex-direction:column;
-    gap:12px;
+    gap:14px;
 }
 
 .placeorder-input-div {
     display:flex;
-    gap:12px;
-}
-
-.placeorder-input,
-.placeorder-input-small {
-    height:44px;
-    padding:0 12px;
-    font-size:15px;
-    border:1px solid rgb(180, 180, 180);
-    border-radius:4px;
-    background-color:white;
-    transition:border-color 0.15s ease;
-}
-
-.placeorder-input {
-    width:100%;
+    gap:14px;
 }
 
 .placeorder-input-small {
@@ -57,44 +48,31 @@
     min-width:0;
 }
 
-.placeorder-input:focus,
-.placeorder-input-small:focus {
-    outline:none;
-    border-color:black;
+/* matching arrow on every browser */
+select.field {
+    appearance:none;
+    padding-right:40px;
+    background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 18px;
 }
 
-.placeorder-input[readonly],
-.placeorder-input-small[readonly],
-.placeorder-input-small:disabled {
+.field[readonly],
+.field:disabled {
     background-color:rgb(248, 248, 248);
-    color:rgb(110, 110, 110);
+    color:rgb(100, 100, 100);
+    opacity:1;
 }
 
 .estimated-delivery {
-    margin:14px 0 0;
-    font-size:0.9rem;
-    color:#555;
+    margin:18px 0 0;
+    font-size:15px;
+    color:var(--text-muted);
 }
 
 /* right column: totals + button */
 .placeorder-main > div:last-child {
     display:flex;
     flex-direction:column;
-    flex:0 0 300px;
-}
-
-@media (max-width: 830px) {
-    .placeorder-main > div:last-child {
-        flex-basis:auto;
-    }
-
-    .placeorder-main > div:last-child .cart-total-main {
-        width:100%;
-    }
-
-    .placeorder-main .proceed-btn {
-        width:100%;
-    }
+    flex:0 0 400px;
 }
 
 /* line the "Cart Total" heading up with "Delivery Information" */
@@ -102,8 +80,22 @@
     margin-top:0;
 }
 
+.placeorder-main .cart-total-main .shirt-heading {
+    font-size:clamp(32px, 4vw, 52px);
+}
+
+@media (max-width: 1100px) {
+    .placeorder-main > div:last-child {
+        flex-basis:320px;
+    }
+}
+
 @media (max-width: 830px) {
+    .placeorder-main > div:last-child {
+        flex-basis:auto;
+    }
+
     .placeorder-main .cart-total-main {
-        margin-top:32px;
+        margin-top:40px;
     }
 }

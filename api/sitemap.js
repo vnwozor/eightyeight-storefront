@@ -3,14 +3,27 @@ import { get } from "@vercel/blob";
 const staticPages = [
     { loc: "https://www.8ighty8ight.xyz/", priority: "1.0" },
     { loc: "https://www.8ighty8ight.xyz/All-Products", priority: "0.9" },
-    { loc: "https://www.8ighty8ight.xyz/Shirts", priority: "0.8" },
-    { loc: "https://www.8ighty8ight.xyz/Trousers", priority: "0.8" },
-    { loc: "https://www.8ighty8ight.xyz/Shoes", priority: "0.8" },
-    { loc: "https://www.8ighty8ight.xyz/Accessories", priority: "0.8" },
     { loc: "https://www.8ighty8ight.xyz/Resource/Policy", priority: "0.3" },
     { loc: "https://www.8ighty8ight.xyz/Resource/FAQ", priority: "0.3" },
     { loc: "https://www.8ighty8ight.xyz/Support/AboutUs", priority: "0.3" },
 ];
+
+// until the first refresh after this update
+const defaultCategories = ["Shirts", "Trousers", "Accessories", "Shoes"];
+
+// get() authenticates automatically via OIDC/BLOB_READ_WRITE_TOKEN
+// once the store is connected to this project — no URL needed.
+const readBlob = async (name, fallback) => {
+    try {
+        const result = await get(name, { access: "private" });
+        if (result && result.statusCode === 200) {
+            return JSON.parse(await new Response(result.stream).text());
+        }
+    } catch (error) {
+        console.error(`Sitemap: could not read ${name}:`, error.message);
+    }
+    return fallback;
+};
 
 const escapeXml = (str) =>
     String(str)
@@ -19,24 +32,17 @@ const escapeXml = (str) =>
         .replace(/>/g, "&gt;");
 
 export default async function handler(req, res) {
-    let products = [];
-
-    try {
-        // get() authenticates automatically via OIDC/BLOB_READ_WRITE_TOKEN
-        // once the store is connected to this project — no URL needed.
-        const result = await get("sitemap-products.json", { access: "private" });
-        if (result && result.statusCode === 200) {
-            const text = await new Response(result.stream).text();
-            products = JSON.parse(text);
-        }
-    } catch (error) {
-        console.error("Sitemap: Blob read failed, serving static pages only:", error.message);
-    }
+    const products = await readBlob("sitemap-products.json", []);
+    const categories = await readBlob("sitemap-categories.json", defaultCategories);
+    const pages = [
+        ...staticPages,
+        ...categories.map((path) => ({ loc: `https://www.8ighty8ight.xyz/${path}`, priority: "0.8" })),
+    ];
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
 
-    staticPages.forEach((page) => {
+    pages.forEach((page) => {
         xml += `  <url>\n    <loc>${escapeXml(page.loc)}</loc>\n    <priority>${page.priority}</priority>\n  </url>\n`;
     });
 

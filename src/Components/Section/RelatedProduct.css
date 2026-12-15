@@ -1,21 +1,12 @@
 /* Grid, section and "Show More" styles are shared with the category listings — see Shirts.css */
 
 .shirt-section.related-section {
-    margin-top:72px;
+    margin-top:104px;
     padding:0; /* already inside the product page's padded container */
-}
-
-/* match the width of the product preview above it */
-.shirt-section.related-section > div {
-    max-width:980px;
 }
 
 @media (max-width: 1000px) {
     .shirt-section.related-section {
-        margin-top:56px;
-    }
-
-    .shirt-section.related-section > div {
-        max-width:500px;
+        margin-top:72px;
     }
 }

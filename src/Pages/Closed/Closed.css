@@ -1,0 +1,59 @@
+.closed {
+    position:fixed;
+    inset:0;
+    z-index:30;
+    display:flex;
+    padding:12px;
+    overflow-y:auto;
+    background-color:black;
+    scrollbar-width:none;
+}
+
+.closed-photos {
+    position:fixed;
+    inset:0;
+    opacity:0.3;
+}
+
+.closed-photos .wallpaper-frame {
+    z-index:0;
+    height:100%;
+    margin:0;
+    aspect-ratio:auto;
+    background-color:black;
+}
+
+/* no navbar here, so no white fade behind it */
+.closed-photos .wallpaper-frame::after {
+    display:none;
+}
+
+.closed-card {
+    position:relative;
+    width:min(520px, 100%);
+    margin:auto; /* centres it, and still scrolls if the phone is tiny */
+    border-radius:16px;
+    background-color:white;
+    animation:subscribe-in 0.45s var(--ease) both;
+}
+
+/* quiet first paint while the shop checks whether it is open */
+.checking {
+    position:fixed;
+    inset:0;
+    z-index:30;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background-color:white;
+}
+
+.checking img {
+    width:min(320px, 64vw);
+    animation:checking 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes checking {
+    from { opacity:0.25; }
+    to { opacity:0.8; }
+}

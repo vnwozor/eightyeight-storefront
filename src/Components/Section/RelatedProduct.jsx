@@ -2,14 +2,17 @@ import { useState, useEffect, useContext } from 'react'
 import { ShopContext } from '../../Context/ShopContext'
 import './RelatedProduct.css'
 import { Title } from './Section Title/Title.jsx'
-import { assets } from '../../Assets/all_products.js'
 import { ProductItem } from './ProductItem.jsx'
+import { Link } from 'react-router-dom'
+import { useCategories } from '../../Context/useCategories'
 
 export const RelatedProduct = ({ category, currentProductId }) => {
 
     const {products} = useContext(ShopContext);
 
     const [related, setRelated] = useState([]);
+
+    const categoryPage = useCategories().find((c) => c.key === category)
 
     useEffect(() => {
         if (products.length > 0 && category) {
@@ -20,9 +23,8 @@ export const RelatedProduct = ({ category, currentProductId }) => {
         }
     }, [products, category, currentProductId])
 
-    const formatCurrency = (amount) => {
-        return `${amount.toLocaleString()}`
-    }
+    // nothing else in this category — skip the section instead of showing an empty one
+    if (related.length === 0) return null
 
     return (
         <div className='shirt-section related-section'>
@@ -34,9 +36,9 @@ export const RelatedProduct = ({ category, currentProductId }) => {
             
 
                 <div className='product-grid'>
-                    {related.map((item, index) => {
+                    {related.map((item) => {
                         return (
-                            <ProductItem key={index} id={item._id} name={item.name} height={item.height} image={item.images?.[0] || ''} price={item.price} outOfStock={item.outOfStock}/>
+                            <ProductItem key={item._id} id={item._id} name={item.name} image={item.images?.[0] || ''} price={item.price} outOfStock={item.outOfStock}/>
                         )
                     })}
                 </div>
@@ -46,14 +48,14 @@ export const RelatedProduct = ({ category, currentProductId }) => {
 
                 <div className='show-div'>
 
-                    <a className='show-more' href="#">
+                    <Link className='show-more' to={categoryPage ? `/${categoryPage.path}` : '/All-Products'}>
                         <div>
                             Show More {'>'}
                         </div>
                         
                         <div className='show-more-line' />
                         
-                    </a>
+                    </Link>
                     
                 </div>
                 

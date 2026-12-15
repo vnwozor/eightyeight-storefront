@@ -1,0 +1,151 @@
+.subscribe {
+    width:min(520px, calc(100vw - 24px));
+    max-width:none;
+    max-height:calc(100dvh - 24px);
+    margin:auto;
+    padding:0;
+    border:none;
+    border-radius:16px;
+    background-color:white;
+    color:black;
+    overflow:auto;
+}
+
+.subscribe[open] {
+    animation:subscribe-in 0.45s var(--ease) both;
+}
+
+.subscribe::backdrop {
+    background-color:rgba(0, 0, 0, 0.72);
+    animation:subscribe-fade 0.3s ease both;
+}
+
+@keyframes subscribe-in {
+    from { opacity:0; transform:translateY(24px) scale(0.98); }
+}
+
+@keyframes subscribe-fade {
+    from { opacity:0; }
+}
+
+.subscribe-card {
+    position:relative;
+    isolation:isolate;
+    padding:56px 48px 44px;
+    outline:none;
+}
+
+/* the 88 emblem sits behind the form as a watermark */
+.subscribe-emblem {
+    position:absolute;
+    z-index:-1;
+    top:50%;
+    left:50%;
+    width:94%;
+    transform:translate(-50%, -50%);
+    opacity:0.24;
+    pointer-events:none;
+}
+
+.subscribe-close {
+    position:absolute;
+    top:12px;
+    right:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:none;
+    border-radius:50%;
+    background:none;
+    transition:background-color 0.2s ease;
+}
+
+.subscribe-close:hover {
+    background-color:var(--surface);
+}
+
+.subscribe-close img {
+    width:16px;
+    height:16px;
+}
+
+.subscribe-title {
+    margin:0 0 28px;
+    padding:0 20px;
+    font-family:var(--font-display);
+    font-stretch:75%;
+    word-spacing:0.06em;
+    font-size:44px;
+    font-weight:800;
+    line-height:1;
+    text-align:center;
+    text-transform:uppercase;
+    text-wrap:balance;
+    overflow-wrap:anywhere;
+}
+
+.subscribe-field,
+.subscribe-btn {
+    height:56px;
+    border-radius:8px;
+}
+
+.subscribe-btn {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    margin-top:12px;
+    border:1px solid black;
+    background-color:black;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    transition:background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.subscribe-btn:hover:not(:disabled) {
+    background-color:white;
+    color:black;
+}
+
+.subscribe-btn:active:not(:disabled) {
+    transform:scale(0.985);
+}
+
+.subscribe-error {
+    margin:8px 0 0;
+    font-size:14px;
+    font-weight:500;
+    color:var(--brand);
+}
+
+.subscribe-message {
+    margin:18px 0 0;
+    font-size:14px;
+    line-height:1.5;
+    text-align:center;
+    text-wrap:balance;
+}
+
+.subscribe-done {
+    padding:36px 0 44px;
+}
+
+.subscribe-done .subscribe-title {
+    margin-bottom:0;
+}
+
+@media (max-width: 480px) {
+    .subscribe-card {
+        padding:52px 24px 32px;
+    }
+
+    .subscribe-title {
+        font-size:38px;
+        margin-bottom:24px;
+    }
+}

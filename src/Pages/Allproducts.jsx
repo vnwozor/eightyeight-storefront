@@ -1,32 +1,20 @@
-import React from 'react'
 import { Footer } from '../Components/Footer/Footer'
-import { ShirtSingle } from './Single pages/ShirtSingle'
-import { TrouserSingle } from './Single pages/TrouserSingle'
-import { ShoeSingle } from './Single pages/ShoeSingle'
-import { AccessorySingle } from './Single pages/AccessorySingle'
+import { CategoryProducts } from '../Components/Section/CategoryProducts'
+import { useCategories } from '../Context/useCategories'
 
 export const Allproducts = () => {
-  return (
-    <>
-        <div>
 
+    const categories = useCategories()
 
-        
-          <ShirtSingle/>
+    return (
+        <>
+            <div>
+                {categories.map((category) => (
+                    <CategoryProducts key={category.key} category={category.key}/>
+                ))}
+            </div>
 
-          <TrouserSingle/>
-
-          <ShoeSingle/>
-
-          <AccessorySingle/>
-
-
-
-
-
-        </div>
-        
-        <Footer/>
-    </>
-  )
+            <Footer/>
+        </>
+    )
 }

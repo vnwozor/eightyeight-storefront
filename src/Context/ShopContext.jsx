@@ -11,6 +11,7 @@ const ShopContextProvider = ({children}) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     const [products, setProducts] = useState([])
+    const [productsLoading, setProductsLoading] = useState(true)
     const [cartItem, setCartItem] = useState(() => {
         try {
             const savedCart = JSON.parse(localStorage.getItem('cartItem'))
@@ -26,7 +27,17 @@ const ShopContextProvider = ({children}) => {
 
 
     const [orders, setOrders] = useState([])   // holds placed orders (for Track-Order page)
-    const [settings, setSettings] = useState({ abujaFee: 5000, outsideAbujaFee: 10000 })
+    // site settings controlled from the admin: delivery fees, wallpapers, popup, contact links.
+    // The last known ones are kept on the device so the home page shows the right photos instantly.
+    const [settings, setSettings] = useState(() => {
+        const defaults = { abujaFee: 5000, outsideAbujaFee: 10000 }
+        try {
+            return { ...defaults, ...JSON.parse(localStorage.getItem('siteSettings')) }
+        } catch {
+            return defaults
+        }
+    })
+    const [settingsLoaded, setSettingsLoaded] = useState(false)
 
     const navigate = useNavigate('')
 
@@ -42,6 +53,8 @@ const ShopContextProvider = ({children}) => {
         } catch (error) {
             console.log(error)
             toast.error('Could not load products')
+        } finally {
+            setProductsLoading(false)
         }
     }
 
@@ -51,9 +64,12 @@ const ShopContextProvider = ({children}) => {
             const response = await axios.get(backendUrl + '/api/settings/get')
             if (response.data.success) {
                 setSettings(response.data.settings)
+                localStorage.setItem('siteSettings', JSON.stringify(response.data.settings))
             }
         } catch (error) {
             console.log(error)
+        } finally {
+            setSettingsLoaded(true)
         }
     }
 
@@ -230,13 +246,14 @@ const ShopContextProvider = ({children}) => {
             }
         } catch (error) {
             console.log(error)
+            if (error.response?.status === 503) getSettingsData()   // the shop was just turned off
             toast.error(error.response?.data?.message || 'Could not place order, please try again')
         }
     };
 
 
     const value = {
-        products,cartItem,
+        products,productsLoading,cartItem,
         setCartItem,
         addToCart,
         removeFromCart,
@@ -244,6 +261,8 @@ const ShopContextProvider = ({children}) => {
         updateQuantity,
         getTotalCart,
         settings,
+        settingsLoaded,
+        backendUrl,
         orders,        
         placeOrder,     
         navigate

@@ -74,25 +74,25 @@ export const PlaceOrder = () => {
                     <div className='placeorder-h'>
 
                         <div className='placeorder-input-div'>
-                            <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} placeholder='First name' className='placeorder-input-small' />
+                            <input type="text" name="firstName" autoComplete="given-name" aria-label="First name" value={formData.firstName} onChange={handleChange} placeholder='First name' className='field placeorder-input-small' />
 
-                            <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} placeholder='Last name' className='placeorder-input-small' />
+                            <input type="text" name="lastName" autoComplete="family-name" aria-label="Last name" value={formData.lastName} onChange={handleChange} placeholder='Last name' className='field placeorder-input-small' />
                         </div>
 
-                        <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder='Email Address' className='placeorder-input' />
+                        <input type="email" name="email" autoComplete="email" aria-label="Email address" value={formData.email} onChange={handleChange} placeholder='Email Address' className='field' />
 
-                        <input type="text" name="street" value={formData.street} onChange={handleChange} placeholder='Street' className='placeorder-input' />
+                        <input type="text" name="street" autoComplete="street-address" aria-label="Street" value={formData.street} onChange={handleChange} placeholder='Street' className='field' />
 
                         <div className='placeorder-input-div'>
 
-                            <select name="state" value={formData.state} onChange={handleStateChange} className='placeorder-input-small'>
+                            <select name="state" aria-label="State" value={formData.state} onChange={handleStateChange} className='field placeorder-input-small'>
                                 <option value="">Select State</option>
                                 {Object.keys(nigeriaLocations).map((state) => (
                                     <option key={state} value={state}>{state}</option>
                                 ))}
                             </select>
 
-                            <select name="city" value={formData.city} onChange={handleChange} className='placeorder-input-small' disabled={!formData.state}>
+                            <select name="city" aria-label="City" value={formData.city} onChange={handleChange} className='field placeorder-input-small' disabled={!formData.state}>
                                 <option value="">Select City</option>
                                 {availableCities.map((city) => (
                                     <option key={city} value={city}>{city}</option>
@@ -101,9 +101,9 @@ export const PlaceOrder = () => {
                         </div>
 
                         <div className='placeorder-input-div'>
-                            <input type="text" name="country" value={formData.country} onChange={handleChange} placeholder='Country' className='placeorder-input-small' readOnly />
+                            <input type="text" name="country" aria-label="Country" value={formData.country} onChange={handleChange} placeholder='Country' className='field placeorder-input-small' readOnly />
 
-                            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder='Phone Number' className='placeorder-input-small' />
+                            <input type="tel" name="phone" autoComplete="tel" aria-label="Phone number" value={formData.phone} onChange={handleChange} placeholder='Phone Number' className='field placeorder-input-small' />
                         </div>
                     </div>
 
@@ -120,7 +120,7 @@ export const PlaceOrder = () => {
                     <CartTotal state={formData.state} />
 
                     <div>
-                        <button onClick={handlePlaceOrder} className='proceed-btn' disabled={isSubmitting}>
+                        <button onClick={handlePlaceOrder} className='btn proceed-btn' disabled={isSubmitting}>
                             {isSubmitting ? 'Placing Order...' : 'PLACE ORDER'}
                         </button>
                     </div>

@@ -43,23 +43,28 @@ export const CartTotal = ({ state }) => {
                 <div className='cart-total-sub-total'>
                     <p>Sub Total:</p>
                     <div>
-                        <img src={assets.naira_icon} className='naira-icon'/>
+                        <img src={assets.naira_icon} className='naira-icon' alt=''/>
                         {formatCurrency(subtotal)}
                     </div>
                 </div>
 
                 <div className='cart-total-sub'>
                     <p>Delivery Fee:</p>
-                    <div>
-                        <img src={assets.naira_icon} className='naira-icon'/>
-                        {formatCurrency(deliveryFee)}
-                    </div>
+                    {state ? (
+                        <div>
+                            <img src={assets.naira_icon} className='naira-icon' alt=''/>
+                            {formatCurrency(deliveryFee)}
+                        </div>
+                    ) : (
+                        // undefined = cart page, empty = checkout before a state is picked
+                        <div>{state === undefined ? 'Added at checkout' : 'Select your state'}</div>
+                    )}
                 </div>
 
                 <div className='cart-total-sub'>
                     <p>Total:</p>
                     <div>
-                        <img src={assets.naira_icon} className='naira-icon'/>
+                        <img src={assets.naira_icon} className='naira-icon' alt=''/>
                         {formatCurrency(total)}
                     </div>
                 </div>

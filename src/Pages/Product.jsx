@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useContext } from 'react'
-import { useParams} from 'react-router-dom'
+import { Link, useParams} from 'react-router-dom'
 import { ShopContext } from '../Context/ShopContext'
 import './Product.css'
+import { photo } from '../utils/photo'
 import { assets } from '../Assets/all_products'
 import { RelatedProduct } from '../Components/Section/RelatedProduct'
 import { Footer } from '../Components/Footer/Footer'
@@ -9,7 +10,7 @@ import { Footer } from '../Components/Footer/Footer'
 export const Product = () => {
 
     const { productId } = useParams();
-    const { products, addToCart } = useContext(ShopContext);
+    const { products, productsLoading, addToCart } = useContext(ShopContext);
 
 
     const [ productData, setProductData ] = useState(false);
@@ -22,6 +23,8 @@ export const Product = () => {
             if(item._id === productId) {
                 setProductData(item)
                 setImageIndex(0)
+                setSize('')
+                setUpdateQuantity(1)
                 return null;
             }
         })
@@ -59,6 +62,8 @@ export const Product = () => {
         setTouchStartX(null)
     }
 
+    const productExists = products.some((item) => item._id === productId)
+
     const formatCurrency = (amount) => {
         return `${amount.toLocaleString()}`
     }
@@ -77,6 +82,38 @@ export const Product = () => {
         
     }
 
+    if (productsLoading) {
+        return (
+            <div className='preview-main' aria-busy='true'>
+                <div className='preview-div'>
+                    <div className='showcase-div'>
+                        <div className='showcase-product skeleton' />
+                    </div>
+                    <div className='preview-product-div'>
+                        <div className='skeleton preview-skeleton-title' />
+                        <div className='skeleton preview-skeleton-line' />
+                        <div className='skeleton preview-skeleton-button' />
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    if (!productExists) {
+        return (
+            <>
+                <div className='preview-main'>
+                    <div className='preview-missing'>
+                        <h1 className='shirt-heading'>Product not found</h1>
+                        <p>It may have sold out or been taken down.</p>
+                        <Link to='/All-Products' className='btn'>SHOP ALL PRODUCTS</Link>
+                    </div>
+                </div>
+                <Footer/>
+            </>
+        )
+    }
+
     return productData ? (
         <>
             <div className='preview-main'>
@@ -86,7 +123,7 @@ export const Product = () => {
 
 
                         <div className='showcase-product' onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-                            <img src={productData.images[imageIndex]} alt={`${productData.name} - view ${imageIndex + 1}`} />
+                            <img src={photo(productData.images[imageIndex], 1400)} alt={`${productData.name} - view ${imageIndex + 1}`} />
 
                             {imageCount > 1 && (
                                 <>
@@ -111,7 +148,7 @@ export const Product = () => {
                                 return (
 
                                     <button type='button' className={`mag ${index === imageIndex ? 'active' : ''}`} key={index} onClick={() => setImageIndex(index)} aria-label={`Show image ${index + 1}`}>
-                                        <img src={item} alt='' className='showcase-img' />
+                                        <img src={photo(item, 300)} alt='' className='showcase-img' />
                                     </button>
 
                                 )
@@ -180,13 +217,13 @@ export const Product = () => {
                                 </div>
 
                                 <div className='quantity-div'>
-                                    <button onClick={MinusQuantity} className='plus-minus-btn'>
-                                        -
+                                    <button onClick={MinusQuantity} className='plus-minus-btn' aria-label='Decrease quantity'>
+                                        −
                                     </button>
                                     <div>
                                         {updateQuantity}
                                     </div>
-                                    <button onClick={AddQuantity} className='plus-minus-btn'>
+                                    <button onClick={AddQuantity} className='plus-minus-btn' aria-label='Increase quantity'>
                                         +
                                     </button>
                                 </div>
@@ -222,11 +259,11 @@ export const Product = () => {
                         </div>
 
                         {productData.outOfStock ? (
-                            <button className='addcart-btn' disabled style={{ opacity: 0.5, cursor: 'not-allowed' }}>
+                            <button className='btn addcart-btn' disabled>
                                 SOLD OUT
                             </button>
                         ) : (
-                            <button onClick={() => addToCart(productData._id,size,updateQuantity)} className='addcart-btn'>
+                            <button onClick={() => addToCart(productData._id,size,updateQuantity)} className='btn addcart-btn'>
                                 ADD TO CART
                             </button>
                         )}
