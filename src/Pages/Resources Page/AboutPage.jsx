@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import './PolicyPage.css'
 import { Footer } from '../../Components/Footer/Footer'
+import { useContext } from 'react'
 import { useContact } from '../../Context/useContact'
+import { ShopContext } from '../../Context/ShopContext'
 
 export const AboutPage = () => {
 
     const contact = useContact()
+    const { settings } = useContext(ShopContext)
 
     return (
         <>
@@ -54,6 +57,7 @@ export const AboutPage = () => {
                             back, so if you see one you like, don’t sit on it.
                         </p>
                         <p>
+                            {settings.internationalFee != null ? 'We deliver worldwide.' : 'We deliver across Nigeria.'}{' '}
                             Order here on the site, then follow it all the way to your door on the <Link to='/Track-Order'>Track Order</Link> page.
                         </p>
                     </div>

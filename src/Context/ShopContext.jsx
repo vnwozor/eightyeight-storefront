@@ -131,7 +131,7 @@ const ShopContextProvider = ({children}) => {
         setCartItem(cartData);
     };
 
-    const getTotalCart = (state) => {
+    const getTotalCart = (state, abroad = false) => {
 
         const subtotal = cartItem.reduce((sum, item) => {
             const product = products.find((p) => p._id === item.id);
@@ -140,7 +140,9 @@ const ShopContextProvider = ({children}) => {
         }, 0);
 
         let deliveryFee = 0
-        if (subtotal > 0 && state) {
+        if (subtotal > 0 && abroad) {
+            deliveryFee = settings.internationalFee
+        } else if (subtotal > 0 && state) {
             const isAbuja = state.trim().toLowerCase() === 'abuja (fct)'
             deliveryFee = isAbuja ? settings.abujaFee : settings.outsideAbujaFee
         }
@@ -170,7 +172,7 @@ const ShopContextProvider = ({children}) => {
 
         // combine your form's fields into what the backend expects
         const customerName = `${deliveryInfo.firstName} ${deliveryInfo.lastName}`
-        const address = `${deliveryInfo.street}, ${deliveryInfo.state}, ${deliveryInfo.country}`
+        const address = [deliveryInfo.street, deliveryInfo.state, deliveryInfo.postcode, deliveryInfo.country].filter(Boolean).join(', ')
 
         try {
             // prices, delivery fee and total are worked out on the server — never sent from here
@@ -182,6 +184,7 @@ const ShopContextProvider = ({children}) => {
                 address,
                 city: deliveryInfo.city,
                 state: deliveryInfo.state,
+                country: deliveryInfo.country,
                 note: deliveryInfo.estimatedDelivery
             })
 

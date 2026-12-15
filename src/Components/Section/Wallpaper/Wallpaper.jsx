@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import './Wallpaper.css'
 import { ShopContext } from '../../../Context/ShopContext'
+import { wallpaper } from '../../../utils/photo'
 
 // used only if the backend can't be reached
 const fallbackWallpapers = Array.from({ length: 12 }, (_, i) => `/wallpapers/${String(i + 1).padStart(2, '0')}.jpg`)
@@ -33,7 +34,7 @@ export const Wallpaper = () => {
     const [slide, setSlide] = useState({ current: '', previous: '' })
 
     useEffect(() => {
-        const photos = listKey ? listKey.split('|') : []
+        const photos = listKey ? listKey.split('|').map(wallpaper) : []
         if (photos.length === 0) return
 
         let stopped = false

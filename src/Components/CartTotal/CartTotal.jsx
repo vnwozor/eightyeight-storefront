@@ -4,11 +4,11 @@ import { Title } from '../Section/Section Title/Title'
 import { assets } from '../../Assets/all_products'
 import { ShopContext } from '../../Context/ShopContext'
 
-export const CartTotal = ({ state }) => {
+export const CartTotal = ({ state, abroad = false }) => {
 
     const {getTotalCart, navigate } = useContext(ShopContext)
     
-    const { subtotal, deliveryFee, total } = getTotalCart(state)
+    const { subtotal, deliveryFee, total } = getTotalCart(state, abroad)
 
     const formatCurrency = (amount) => {
         return `${amount.toLocaleString()}`
@@ -50,7 +50,7 @@ export const CartTotal = ({ state }) => {
 
                 <div className='cart-total-sub'>
                     <p>Delivery Fee:</p>
-                    {state ? (
+                    {state || abroad ? (
                         <div>
                             <img src={assets.naira_icon} className='naira-icon' alt=''/>
                             {formatCurrency(deliveryFee)}
@@ -72,7 +72,7 @@ export const CartTotal = ({ state }) => {
                 <div className='cart-total-sub'>
                     <p>Delivery Date:</p>
                     <div>
-                        {formatDate(estimatedDeliveryDate)}
+                        {abroad ? 'Sent by email' : formatDate(estimatedDeliveryDate)}
                     </div>
                 </div>
             </div>

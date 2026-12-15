@@ -10,7 +10,7 @@ import { Footer } from '../Components/Footer/Footer'
 export const Product = () => {
 
     const { productId } = useParams();
-    const { products, productsLoading, addToCart } = useContext(ShopContext);
+    const { products, productsLoading, addToCart, settings } = useContext(ShopContext);
 
 
     const [ productData, setProductData ] = useState(false);
@@ -240,7 +240,7 @@ export const Product = () => {
                                 </div>
 
                                 <div className='preview-order-info'>
-                                    Can Be Delivered World Wide
+                                    {settings.internationalFee != null ? 'Can Be Delivered World Wide' : 'Delivered Across Nigeria'}
                                 </div>
                             </div>
                             

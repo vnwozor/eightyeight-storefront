@@ -23,7 +23,7 @@ import profile_icon from './icons/profile-icon.svg'
 import made_logo from './icons/made-logo.svg'
 
 /* logos */
-import logo from './icons/logo.svg'
+import logo from './icons/logo.webp'
 import mail_logo from './icons/mail-logo.svg'
 import instagram_logo from './icons/instagram-logo.svg'
 import whatsapp_logo from './icons/WhatsApp-Logo.svg'
