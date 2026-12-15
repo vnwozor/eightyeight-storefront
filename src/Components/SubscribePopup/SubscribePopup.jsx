@@ -28,7 +28,7 @@ const isHidden = () => {
 const quietPages = ['/cart', '/place-order']
 
 // Appears once over the shop. Text, delay and on/off come from the admin panel.
-export const SubscribePopup = () => {
+export const SubscribePopup = ({ pageLoading }) => {
 
     const { settings, settingsLoaded } = useContext(ShopContext)
     const { pathname } = useLocation()
@@ -45,7 +45,7 @@ export const SubscribePopup = () => {
     useScrollLock(open)
 
     useEffect(() => {
-        if (!enabled || quiet || isHidden()) return
+        if (!enabled || quiet || pageLoading || isHidden()) return
 
         const timer = setTimeout(() => {
             const dialog = dialogRef.current
@@ -58,7 +58,7 @@ export const SubscribePopup = () => {
         }, popup.delaySeconds * 1000)
 
         return () => clearTimeout(timer)
-    }, [enabled, quiet, popup?.delaySeconds])
+    }, [enabled, quiet, pageLoading, popup?.delaySeconds])
 
     if (!enabled) return null
 
@@ -80,7 +80,7 @@ export const SubscribePopup = () => {
         >
             <div ref={cardRef} className='subscribe-card' tabIndex={-1}>
 
-                <img src='/emblem.png' className='subscribe-emblem' alt='' />
+                <div className='subscribe-emblem' aria-hidden='true'><img src='/logo-88.svg' alt='' /></div>
 
                 <button type='button' onClick={close} className='subscribe-close' aria-label='Close'>
                     <img src={assets.close_icon} alt='' />

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Navbar } from './Components/Navbar/Navbar'
 import { HomePage } from './Pages/HomePage'
@@ -19,7 +19,8 @@ import { CategoryPage } from './Components/Section/CategoryPage'
 import { Closed } from './Pages/Closed/Closed'
 import { NotFound } from './Pages/NotFound'
 import { ShopContext } from './Context/ShopContext'
-import { assets } from './Assets/all_products'
+import { Loader } from './Pages/Loader/Loader'
+import { usePageLoading } from './Pages/Loader/usePageLoading'
 
 
 function App() {
@@ -30,32 +31,25 @@ function App() {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  const { settings, settingsLoaded } = useContext(ShopContext)
+  const { settings } = useContext(ShopContext)
+  const loading = usePageLoading()
 
-  // On a first visit we don't know yet if the shop is turned off. Check before showing it,
-  // but never hold people up for more than 4 seconds if the server is slow to wake.
-  const [checking, setChecking] = useState(settings.siteOpen === undefined)
-  useEffect(() => {
-    const timer = setTimeout(() => setChecking(false), 4000)
-    return () => clearTimeout(timer)
-  }, [])
-
-  if (settings.siteOpen === false) return <Closed/>
-
-  if (checking && !settingsLoaded) {
+  if (settings.siteOpen === false) {
     return (
-      <div className='checking' role='status' aria-label='Loading'>
-        <img src={assets.logo} alt='Eighty Eight'/>
-      </div>
+      <>
+        <Loader loading={loading}/>
+        <Closed/>
+      </>
     )
   }
 
   return (
     <>
+      <Loader loading={loading}/>
       <div className="app-shell">
         <ToastContainer position='top-right' autoClose={2500} hideProgressBar/>
         <Navbar/>
-        <SubscribePopup/>
+        <SubscribePopup pageLoading={loading}/>
 
 
       

@@ -17,7 +17,7 @@ export const Closed = () => {
             </div>
 
             <div className='closed-card subscribe-card'>
-                <img src='/emblem.png' className='subscribe-emblem' alt='Eighty Eight' />
+                <div className='subscribe-emblem'><img src='/logo-88.svg' alt='Eighty Eight' /></div>
                 <SubscribeForm/>
             </div>
         </main>
