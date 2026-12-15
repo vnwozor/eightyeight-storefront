@@ -5,6 +5,7 @@ import { assets } from '../../Assets/all_products'
 import { ShopContext } from '../../Context/ShopContext'
 import { useScrollLock } from '../../utils/useScrollLock'
 import { SubscribeForm } from './SubscribeForm'
+import { LogoRain } from './LogoRain'
 
 const STORAGE_KEY = 'subscribePopup'
 const DAY = 24 * 60 * 60 * 1000
@@ -80,7 +81,7 @@ export const SubscribePopup = ({ pageLoading }) => {
         >
             <div ref={cardRef} className='subscribe-card' tabIndex={-1}>
 
-                <div className='subscribe-emblem' aria-hidden='true'><img src='/logo-88.svg' alt='' /></div>
+                <LogoRain/>
 
                 <button type='button' onClick={close} className='subscribe-close' aria-label='Close'>
                     <img src={assets.close_icon} alt='' />

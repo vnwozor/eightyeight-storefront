@@ -35,29 +35,6 @@
     outline:none;
 }
 
-/* the 88 logo turns slowly behind the form; this box keeps it inside the card */
-.subscribe-emblem {
-    position:absolute;
-    z-index:-1;
-    inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    border-radius:inherit;
-    pointer-events:none;
-}
-
-.subscribe-emblem img {
-    width:min(400px, 92%);
-    opacity:0.16;
-    animation:subscribe-turn 18s linear infinite;
-}
-
-@keyframes subscribe-turn {
-    to { transform:rotate(360deg); }
-}
-
 .subscribe-close {
     position:absolute;
     top:12px;

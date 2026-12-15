@@ -1,0 +1,37 @@
+/* stays inside the card, behind the form */
+.rain {
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    overflow:hidden;
+    border-radius:inherit;
+    pointer-events:none;
+}
+
+/* Each drop is a strip as tall as the card with the logo at its top, so sliding the strip
+   down by 100% carries the logo exactly from the top edge to past the bottom edge.
+   Without animation (a "reduce motion" setting) the logos rest scattered at --y. */
+.rain-drop {
+    position:absolute;
+    top:0;
+    left:var(--x);
+    height:100%;
+    width:var(--size);
+    margin-left:calc(var(--size) / -2);
+    transform:translateY(var(--y));
+    animation:rain-fall var(--time) linear var(--start) infinite;
+    will-change:transform;
+}
+
+.rain-drop img {
+    display:block;
+    width:100%;
+    max-width:none;
+    opacity:var(--fade);
+    transform:rotate(var(--tilt));
+}
+
+@keyframes rain-fall {
+    from { transform:translateY(-60px); }
+    to { transform:translateY(calc(100% + 20px)); }
+}
